@@ -1,74 +1,95 @@
 package com.example.diceroller;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.Button;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.view.MenuItem;
 
-import java.util.Random;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.AppBarConfiguration;
+import androidx.navigation.ui.NavigationUI;
+
+import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity {
-    private ImageView dice1, dice2;
-    private TextView resultText;
-    private Random random;
+
+    private DrawerLayout navDrawer;
+    private AppBarConfiguration toolbarConfig;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        dice1 = findViewById(R.id.dice1);
-        dice2 = findViewById(R.id.dice2);
-        resultText = findViewById(R.id.resultText);
-        Button rollButton = findViewById(R.id.rollButton);
+        // Set up the toolbar
+        androidx.appcompat.widget.Toolbar appToolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(appToolbar);
 
-        random = new Random();
+        // Initialize navigation components
+        navDrawer = findViewById(R.id.drawer_layout);
+        NavigationView navMenu = findViewById(R.id.nav_view);
 
-        rollButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                rollDice(dice1);
-                rollDice(dice2);
+        // Configure drawer toggle
+        ActionBarDrawerToggle drawerToggle = new ActionBarDrawerToggle(
+                this, navDrawer, appToolbar,
+                R.string.navigation_drawer_open, R.string.navigation_drawer_close
+        );
+        navDrawer.addDrawerListener(drawerToggle);
+        drawerToggle.syncState();
 
-                int roll1 = random.nextInt(6) + 1;
-                int roll2 = random.nextInt(6) + 1;
-
-                setDiceImage(dice1, roll1);
-                setDiceImage(dice2, roll2);
-
-                // 🎨 Change dice color but keep numbers visible
-                dice1.setColorFilter(getRandomColor(), android.graphics.PorterDuff.Mode.MULTIPLY);
-                dice2.setColorFilter(getRandomColor(), android.graphics.PorterDuff.Mode.MULTIPLY);
-
-                // Show result text
-                resultText.setText("You rolled: " + roll1 + " and " + roll2);
-            }
-        });
-    }
-
-    private void rollDice(ImageView dice) {
-        Animation anim = AnimationUtils.loadAnimation(this, R.anim.shake);
-        dice.startAnimation(anim);
-    }
-
-    private void setDiceImage(ImageView dice, int roll) {
-        switch (roll) {
-            case 1: dice.setImageResource(R.drawable.dice1); break;
-            case 2: dice.setImageResource(R.drawable.dice2); break;
-            case 3: dice.setImageResource(R.drawable.dice3); break;
-            case 4: dice.setImageResource(R.drawable.dice4); break;
-            case 5: dice.setImageResource(R.drawable.dice5); break;
-            case 6: dice.setImageResource(R.drawable.dice6); break;
+        // Retrieve NavHostFragment safely
+        NavHostFragment navFragment = (NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host_fragment);
+        if (navFragment == null) {
+            throw new IllegalStateException("NavHostFragment is missing in activity_main.xml");
         }
+
+        NavController navController = navFragment.getNavController();
+
+        // Define top-level destinations for the drawer
+        toolbarConfig = new AppBarConfiguration.Builder(
+                R.id.diceFragment, R.id.bmiFragment
+        ).setOpenableLayout(navDrawer).build();
+
+        // Connect toolbar, drawer, and navigation controller
+        NavigationUI.setupActionBarWithNavController(this, navController, toolbarConfig);
+        NavigationUI.setupWithNavController(navMenu, navController);
     }
 
-    private int getRandomColor() {
-        return Color.rgb(random.nextInt(256), random.nextInt(256), random.nextInt(256));
+    // Handle navigation up action
+    @Override
+    public boolean onSupportNavigateUp() {
+        NavHostFragment navFragment = (NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host_fragment);
+        NavController navController = navFragment.getNavController();
+        return NavigationUI.navigateUp(navController, toolbarConfig) || super.onSupportNavigateUp();
+    }
+
+    // Handle menu item clicks
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            if (navDrawer.isDrawerOpen(GravityCompat.START)) {
+                navDrawer.closeDrawer(GravityCompat.START);
+            } else {
+                navDrawer.openDrawer(GravityCompat.START);
+            }
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    // Handle back button press
+    @Override
+    public void onBackPressed() {
+        if (navDrawer.isDrawerOpen(GravityCompat.START)) {
+            navDrawer.closeDrawer(GravityCompat.START);
+        } else {
+            super.onBackPressed();
+        }
     }
 }

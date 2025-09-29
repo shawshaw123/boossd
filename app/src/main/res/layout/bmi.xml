@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="#094924">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/bmi_calculator"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="32dp"
+        android:textColor="@color/white"/>
+
+    <!-- Weight Input -->
+    <EditText
+        android:id="@+id/weightInput"
+        android:layout_width="165dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="numberDecimal"
+        android:hint="@string/e_g_80"
+        android:textColor="@color/white"
+        android:layout_below="@id/titleText"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="32dp"
+        />
+
+    <!-- Weight Label -->
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/enter_your_weight_kg"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_toEndOf="@id/weightInput"
+        android:layout_alignTop="@id/weightInput"
+        android:layout_marginStart="16dp"
+        android:textColor="@color/white" />
+
+    <!-- Height Input -->
+    <EditText
+        android:id="@+id/heightInput"
+        android:layout_width="165dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="numberDecimal"
+        android:hint="@string/e_g_1_80"
+        android:layout_below="@id/weightInput"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="32dp"
+        android:textColor="@color/white"
+        />
+
+    <!-- Height Label -->
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/enter_your_height_m"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_toEndOf="@id/heightInput"
+        android:layout_alignTop="@id/heightInput"
+        android:layout_marginStart="16dp"
+        android:textColor="@color/white"/>
+
+    <!-- Your BMI Label -->
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/your_bmi"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_below="@id/heightInput"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="40dp"
+        android:textColor="@color/white"/>
+
+    <!-- BMI Result -->
+    <TextView
+        android:id="@+id/BMIResult"
+        android:layout_width="165dp"
+        android:layout_height="wrap_content"
+        android:text="......."
+        android:textSize="18sp"
+        android:gravity="center"
+        android:background="?android:attr/editTextBackground"
+        android:layout_below="@id/textView4"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="32dp"
+        android:textColor="@color/white"/>
+
+    <!-- BMI Category -->
+    <TextView
+        android:id="@+id/BMICategory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/bmi_category"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_toEndOf="@id/BMIResult"
+        android:layout_alignTop="@id/BMIResult"
+        android:layout_marginStart="16dp"
+        android:textColor="@color/white"/>
+
+    <!-- Calculate Button -->
+    <Button
+        android:id="@+id/button"
+        android:layout_width="199dp"
+        android:layout_height="67dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="37dp"
+        android:backgroundTint="#FFF000"
+        android:text="@string/calculate_my_bmi"
+        android:textColor="@color/black"/>
+
+</RelativeLayout>

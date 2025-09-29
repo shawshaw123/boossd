@@ -1,3 +1,16 @@
 <resources>
-    <string name="app_name">diceroller</string>
+    <string name="app_name">DiceBMI</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="bmi_calculator">BMI Calculator</string>
+    <string name="enter_your_weight_kg">Enter your weight (kg):</string>
+    <string name="enter_your_height_m">Enter your height (m):</string>
+    <string name="e_g_80">e.g., 80</string>
+    <string name="e_g_1_80">e.g., 1.80</string>
+    <string name="calculate_my_bmi">Calculate my BMI</string>
+    <string name="your_bmi">Your BMI:</string>
+    <string name="bmi_category">BMI Category:</string>
+    <string name="roll_the_dice">Roll the dice!</string>
+    <string name="roll_dice">Roll Dice</string>
+
 </resources>

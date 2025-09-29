@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/diceFragment">
+
+    <fragment
+        android:id="@+id/diceFragment"
+        android:name="com.example.diceroller.Dice"
+        android:label="Dice Roller" >
+        <action
+            android:id="@+id/action_diceFragment_to_bmiFragment"
+            app:destination="@id/bmiFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bmiFragment"
+        android:name="com.example.diceroller.Bmi"
+        android:label="BMI Calculator" >
+        <action
+            android:id="@+id/action_bmiFragment_to_diceFragment"
+            app:destination="@id/diceFragment" />
+    </fragment>
+</navigation>
